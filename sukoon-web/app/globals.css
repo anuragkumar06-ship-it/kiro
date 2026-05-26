@@ -1,0 +1,148 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 248 241; /* cream-50 */
+    --foreground: 26 24 21;    /* ink-700 */
+    --primary: 14 92 78;       /* teal-600 */
+    --accent: 213 143 30;      /* saffron-400 */
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background: rgb(var(--background));
+    color: rgb(var(--foreground));
+    font-family: var(--font-inter), system-ui, sans-serif;
+    font-feature-settings: "ss01", "cv01", "cv02";
+  }
+
+  ::selection {
+    background: rgb(213 143 30 / 0.35);
+    color: rgb(7 58 48);
+  }
+
+  h1, h2, h3, h4, h5 {
+    font-family: var(--font-fraunces), Georgia, serif;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: rgb(7 58 48);
+  }
+
+  /* Subtle paper grain on cream backgrounds */
+  .bg-paper {
+    background-color: #FBF8F1;
+    background-image:
+      radial-gradient(rgba(14, 92, 78, 0.035) 1px, transparent 1px),
+      radial-gradient(rgba(213, 143, 30, 0.025) 1px, transparent 1px);
+    background-size: 28px 28px, 36px 36px;
+    background-position: 0 0, 14px 14px;
+  }
+}
+
+@layer components {
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-medium tracking-wide transition-all duration-200 select-none;
+  }
+  .btn-primary {
+    @apply btn bg-teal-600 text-cream-50 hover:bg-teal-700 active:bg-teal-800 shadow-soft;
+  }
+  .btn-secondary {
+    @apply btn bg-cream-50 text-teal-700 border border-teal-600/20 hover:border-teal-600/50 hover:bg-cream-100;
+  }
+  .btn-accent {
+    @apply btn bg-saffron-400 text-ink-700 hover:bg-saffron-300 shadow-soft;
+  }
+  .btn-ghost {
+    @apply btn text-teal-700 hover:bg-teal-600/5;
+  }
+  .btn-lg {
+    @apply px-8 py-4 text-base;
+  }
+
+  .chip {
+    @apply inline-flex items-center gap-2 rounded-full border border-teal-600/15 bg-teal-50/60 px-3 py-1 text-xs font-medium text-teal-700;
+  }
+
+  .card {
+    @apply rounded-2xl border border-ink-100/70 bg-cream-50 shadow-soft;
+  }
+
+  .section {
+    @apply py-20 md:py-28;
+  }
+
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.2em] text-saffron-500;
+  }
+
+  .divider-ornament {
+    @apply flex items-center gap-3 text-saffron-400;
+  }
+  .divider-ornament::before,
+  .divider-ornament::after {
+    content: "";
+    height: 1px;
+    flex: 1;
+    background: linear-gradient(to right, transparent, rgb(213 143 30 / 0.45), transparent);
+  }
+
+  .link {
+    @apply text-teal-700 underline decoration-saffron-400/60 underline-offset-4 hover:decoration-saffron-400;
+  }
+
+  .input {
+    @apply w-full rounded-xl border border-ink-100 bg-cream-50 px-4 py-3 text-sm text-ink-700 placeholder:text-ink-300 focus:border-teal-600 focus:outline-none focus:ring-2 focus:ring-teal-600/10 transition;
+  }
+
+  .label {
+    @apply mb-1.5 block text-sm font-medium text-ink-600;
+  }
+
+  /* Decorative motif (border pattern inspired by traditional jaali) */
+  .motif-border {
+    background-image:
+      linear-gradient(90deg, rgba(213,143,30,0.6) 50%, transparent 50%),
+      linear-gradient(90deg, rgba(213,143,30,0.6) 50%, transparent 50%);
+    background-size: 12px 1px, 12px 1px;
+    background-repeat: repeat-x;
+    background-position: top, bottom;
+  }
+
+  .number-tag {
+    @apply flex h-10 w-10 items-center justify-center rounded-full bg-teal-600 font-display text-cream-50 text-base shadow-soft;
+  }
+
+  .gradient-warm {
+    background: radial-gradient(120% 80% at 50% 0%, #F6E3BD 0%, #FAF6EE 60%, #FBF8F1 100%);
+  }
+
+  .gradient-deep {
+    background:
+      radial-gradient(60% 80% at 80% 20%, rgba(213,143,30,0.18), transparent 60%),
+      radial-gradient(70% 90% at 20% 100%, rgba(27,122,102,0.55), transparent 70%),
+      linear-gradient(160deg, #094238 0%, #0E5C4E 50%, #073A30 100%);
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .text-pretty {
+    text-wrap: pretty;
+  }
+  .mask-fade-r {
+    -webkit-mask-image: linear-gradient(to right, black 70%, transparent 100%);
+    mask-image: linear-gradient(to right, black 70%, transparent 100%);
+  }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+}
